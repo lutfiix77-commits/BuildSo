@@ -1,0 +1,49 @@
+name: Build ARM Cython (Py3.13)
+
+on:
+  push:
+    branches: ["main"]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v3
+
+    - name: Setup QEMU
+      uses: docker/setup-qemu-action@v3
+
+    - name: Build ARM64
+      run: |
+        docker run --rm --platform linux/arm64 \
+        -v $PWD:/app -w /app python:3.13-slim bash -c "
+        pip install cython setuptools &&
+        python setup.py build_ext --inplace
+        "
+
+    - name: Save ARM64
+      run: |
+        mkdir -p output
+        cp *.so output/mi_arm64.so
+
+    - name: Clean
+      run: rm -rf build *.so
+
+    - name: Build ARM32
+      run: |
+        docker run --rm --platform linux/arm/v7 \
+        -v $PWD:/app -w /app python:3.13-slim bash -c "
+        pip install cython setuptools &&
+        python setup.py build_ext --inplace
+        "
+
+    - name: Save ARM32
+      run: |
+        cp *.so output/mi_arm32.so
+
+    - name: Upload
+      uses: actions/upload-artifact@v3
+      with:
+        name: result
+        path: output/
