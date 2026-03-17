@@ -3,47 +3,49 @@ name: Build ARM Cython (Py3.13)
 on:
   push:
     branches: ["main"]
+  workflow_dispatch: # Supaya bisa lu jalanin manual dari tab Actions
 
 jobs:
   build:
     runs-on: ubuntu-latest
 
     steps:
-    - uses: actions/checkout@v3
+    - uses: actions/checkout@v4
 
-    - name: Setup QEMU
+    - name: Set up QEMU
       uses: docker/setup-qemu-action@v3
+
+    - name: Prepare Output Directory
+      run: mkdir -p output
 
     - name: Build ARM64
       run: |
         docker run --rm --platform linux/arm64 \
         -v $PWD:/app -w /app python:3.13-slim bash -c "
-        pip install cython setuptools &&
-        python setup.py build_ext --inplace
+        apt-get update && apt-get install -y gcc python3-dev &&
+        pip install --upgrade pip setuptools cython &&
+        python setup.py build_ext --inplace &&
+        chown -R $(id -u):$(id -g) .
         "
+        # Cari file .so hasil build (namanya bakal panjang di Py 3.13)
+        mv mi.*.so output/mi_arm64.so || mv mi.so output/mi_arm64.so
 
-    - name: Save ARM64
-      run: |
-        mkdir -p output
-        cp *.so output/mi_arm64.so
+    - name: Clean Temporary Files
+      run: rm -rf build/ mi.c
 
-    - name: Clean
-      run: rm -rf build *.so
-
-    - name: Build ARM32
+    - name: Build ARM32 (v7)
       run: |
         docker run --rm --platform linux/arm/v7 \
         -v $PWD:/app -w /app python:3.13-slim bash -c "
-        pip install cython setuptools &&
-        python setup.py build_ext --inplace
+        apt-get update && apt-get install -y gcc python3-dev &&
+        pip install --upgrade pip setuptools cython &&
+        python setup.py build_ext --inplace &&
+        chown -R $(id -u):$(id -g) .
         "
+        mv mi.*.so output/mi_arm32.so || mv mi.so output/mi_arm32.so
 
-    - name: Save ARM32
-      run: |
-        cp *.so output/mi_arm32.so
-
-    - name: Upload
-      uses: actions/upload-artifact@v3
+    - name: Upload Artifact
+      uses: actions/upload-artifact@v4
       with:
-        name: result
+        name: python3.13-arm-builds
         path: output/
