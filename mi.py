@@ -41,36 +41,26 @@ async def loading_anim(text, duration=3):
         await asyncio.sleep(0.1)
         i += 1
     sys.stdout.write(f"\r{G}{' '*30}\n{RESET}")
-USER_AGENTS = [
 
+USER_AGENTS = [
     "Mozilla/5.0 (Linux; Android 14; SM-S918B Build/UP1A.231005.007) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.6099.193 Mobile Safari/537.36 Telegram-Android/10.6.1",
     "Mozilla/5.0 (Linux; Android 13; SM-A546E Build/TP1A.220624.014) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/119.0.6045.163 Mobile Safari/537.36 Telegram-Android/10.2.0",
     "Mozilla/5.0 (Linux; Android 12; SM-G991B Build/SP1A.210812.016) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/114.0.5735.196 Mobile Safari/537.36 Telegram-Android/9.6.0",
-
     "Mozilla/5.0 (Linux; Android 11; Redmi Note 9 Pro Build/RKQ1.200826.002) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/111.0.5563.116 Mobile Safari/537.36 Telegram-Android/9.3.3",
     "Mozilla/5.0 (Linux; Android 13; Redmi Note 12 Pro Build/TKQ1.221114.001) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/119.0.6045.163 Mobile Safari/537.36 Telegram-Android/10.2.0",
     "Mozilla/5.0 (Linux; Android 14; POCO F5 Build/UKQ1.231003.002) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.6099.193 Mobile Safari/537.36 Telegram-Android/10.6.1",
-
     "Mozilla/5.0 (Linux; Android 13; CPH2457 Build/TP1A.220624.014) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/118.0.5993.111 Mobile Safari/537.36 Telegram-Android/10.1.0",
     "Mozilla/5.0 (Linux; Android 14; CPH2525 Build/UP1A.231005.007) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.6099.193 Mobile Safari/537.36 Telegram-Android/10.6.1",
-
     "Mozilla/5.0 (Linux; Android 13; V2230 Build/TKQ1.221114.001) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/119.0.6045.163 Mobile Safari/537.36 Telegram-Android/10.2.0",
     "Mozilla/5.0 (Linux; Android 12; V2149 Build/SP1A.210812.016) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/114.0.5735.196 Mobile Safari/537.36 Telegram-Android/9.6.0",
-
     "Mozilla/5.0 (Linux; Android 13; RMX3760 Build/TKQ1.221114.001) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/119.0.6045.163 Mobile Safari/537.36 Telegram-Android/10.2.0",
     "Mozilla/5.0 (Linux; Android 14; RMX3851 Build/UP1A.231005.007) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.6099.193 Mobile Safari/537.36 Telegram-Android/10.6.1",
-
     "Mozilla/5.0 (Linux; Android 12; Pixel 6 Pro Build/SQ3A.220705.004) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/114.0.5735.196 Mobile Safari/537.36 Telegram-Android/9.6.0",
     "Mozilla/5.0 (Linux; Android 14; Pixel 8 Build/UP1A.231005.007) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.6099.193 Mobile Safari/537.36 Telegram-Android/10.6.1",
-
     "Mozilla/5.0 (Linux; Android 12; ELE-L29 Build/HUAWEIELE-L29) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/111.0.5563.116 Mobile Safari/537.36 Telegram-Android/9.3.3",
-
     "Mozilla/5.0 (Linux; Android 13; LE2123 Build/RKQ1.211119.001) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/118.0.5993.111 Mobile Safari/537.36 Telegram-Android/10.1.0",
-    
     "Mozilla/5.0 (iPhone; CPU iPhone OS 17_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1 Telegram-iOS/10.6",
     "Mozilla/5.0 (iPhone; CPU iPhone OS 16_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/16.0 Mobile/15E148 Safari/604.1 Telegram-iOS/10.3",
-
-    # Generic fallback
     "Mozilla/5.0 (Linux; Android 14; K Build/UP1A.231005.007) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.6099.193 Mobile Safari/537.36 Telegram-Android/10.6.1"
 ]
 
@@ -103,9 +93,13 @@ async def main():
             await client.sign_in(phone_number, otp_code)
             
         clear_terminal()
-        
+        print(f"{C}========================================{RESET}")
+        print(f"{G}⛏️  ATF MINER AUTO MINING & BOOST ⛏️{RESET}")
+        print(f"{C}========================================{RESET}")
+        print(f"{W}Created By : {Y}SYNDICATEBOT NET{RESET}")
+        print(f"{C}=============== {W}{get_current_time()}{W} ==============={RESET}")
         await loading_anim("Getting Data", 3)
-        
+        clear_terminal()
         bot_ent = await client.get_entity('@ATF_AIRDROP_bot')
         await client.send_message(bot_ent, '/start')
         await asyncio.sleep(2)
@@ -165,11 +159,15 @@ async def main():
         public_key = user_data.get("wallet_public_key", "")
         
         display_name = username if username else first_name
-        
-        print(f"\n{G}🎉 Welcome {C}{display_name} {G}! 🎉{RESET}")
-        time.sleep(2)
         clear_terminal()
-
+        print(f"{C}========================================{RESET}")
+        print(f"{G}⛏️  ATF MINER AUTO MINING & BOOST ⛏️{RESET}")
+        print(f"{C}========================================{RESET}")
+        print(f"{W}Created By : {Y}SYNDICATEBOT NET{RESET}")
+        print(f"{C}=============== {W}{get_current_time()}{W} ==============={RESET}")
+        print(f"\n{G}🎉 Welcome {C}{display_name} {G}! 🎉{RESET}")
+        clear_terminal()
+        
         while True:
             current_ua = random.choice(USER_AGENTS)
             base_headers['User-Agent'] = current_ua
@@ -199,31 +197,57 @@ async def main():
                     print(f"{R}[-] Sync Failed | Status: {data_sync.get('status', 'error')}{RESET}")
             except Exception as e:
                 print(f"{R}[!] Error during Sync Wallet: {e}{RESET}")
-
-            print(f"\n{Y}[*] Starting Boost (40 Executions)...{RESET}")
-            for i in range(1, 41):
+            
+            isu = random.randint(10, 15)
+            print(f"\n{Y}[*] Starting Boost ({isu} Executions)...{RESET}")
+            for i in range(1, isu):
                 try:
                     params_boost = {'action': "activate_boost", 't': get_timestamp()}
                     payload_boost = {
                         "initData": init_data,
                         "tg_id": tg_id,
-                        "display_preview": 0.188
+                        "display_preview": 100.188
                     }
                     resp_boost = requests.post(url, params=params_boost, data=json.dumps(payload_boost), headers=base_headers)
                     data_boost = resp_boost.json()
 
+                    if data_boost.get("status") == "cooldown":
+                        print(f"{Y}[!] Cooldown detected, sleeping 10s...{RESET}")
+                        time.sleep(10)
+                        continue
+
+                    if data_boost.get("status") == "penalty":
+                        remaining = int(data_boost.get("remaining", 0))
+                        
+                        for s in range(remaining, 0, -1):
+                            sys.stdout.write(f"\r{R}[!] Penalty detected | waiting: {s}s   {RESET}")
+                            sys.stdout.flush()
+                            time.sleep(1)
+                        
+                        sys.stdout.write(f"\r{G}[+] Penalty cleared, resuming...{' '*20}\n{RESET}")
+                        sys.stdout.flush()
+                        continue
+
+                    if data_boost.get("status") == "rate_limited":
+                        for s in range(600, 0, -1):
+                            sys.stdout.write(f"\r{R}[!] Rate limited | waiting: {s}s   {RESET}")
+                            sys.stdout.flush()
+                            time.sleep(1)
+                        continue
+
                     if data_boost.get("status") == "success":
                         pending_reward = data_boost.get("pending_reward", "0")
-                        msg = f"{G}[+][{i}/40] Pending Reward: {W}{pending_reward}{RESET}"
+                        msg = f"{G}[+][{i}] Pending Reward: {W}{pending_reward}{RESET}"
                     else:
                         status_boost = data_boost.get("status", "error")
-                        msg = f"{R}[-][{i}/40] Failed | Status: {W}{status_boost}{RESET}"
+                        msg = f"{R}[-][{i}] Failed | Status: {W}{status_boost}{RESET}"
                     
                 except Exception as e:
-                    msg = f"{R}[!][{i}/40] Error: Connection{RESET}"
+                    msg = f"{R}[!][{i}] Error: Connection{RESET}"
                 
                 if i < 40:
-                    for c in range(15, 0, -1):
+                    start = random.randint(20, 30)
+                    for c in range(start, 0, -1):
                         sys.stdout.write(f"\r{msg} {Y}| sleep: {c}s   {RESET}")
                         sys.stdout.flush()
                         time.sleep(1)
