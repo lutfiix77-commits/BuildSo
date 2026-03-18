@@ -1,51 +1,52 @@
-name: Build ARM Cython (Py3.13)
+name: Build ARM Cython (Android)
 
 on:
   push:
     branches: ["main"]
-  workflow_dispatch: # Supaya bisa lu jalanin manual dari tab Actions
+  workflow_dispatch:
 
 jobs:
   build:
     runs-on: ubuntu-latest
 
     steps:
-    - uses: actions/checkout@v4
+    - name: Checkout Repo
+      uses: actions/checkout@v4
 
-    - name: Set up QEMU
-      uses: docker/setup-qemu-action@v3
-
-    - name: Prepare Output Directory
+    - name: Prepare Output Folder
       run: mkdir -p output
 
-    - name: Build ARM64
+    - name: Build ARM64 (Termux)
       run: |
-        docker run --rm --platform linux/arm64 \
-        -v $PWD:/app -w /app python:3.13-slim bash -c "
-        apt-get update && apt-get install -y gcc python3-dev &&
+        docker run --rm \
+        -v $PWD:/app -w /app ghcr.io/termux/termux-docker:aarch64 bash -c "
+        pkg update -y &&
+        pkg upgrade -y &&
+        pkg install -y python clang make &&
         pip install --upgrade pip setuptools cython &&
-        python setup.py build_ext --inplace &&
-        chown -R $(id -u):$(id -g) .
+        python setup.py build_ext --inplace
         "
-        # Cari file .so hasil build (namanya bakal panjang di Py 3.13)
-        mv mi.*.so output/mi_arm64.so || mv mi.so output/mi_arm64.so
+        file=$(ls mi*.so | head -n 1)
+        mv $file output/mi_arm64.so
 
-    - name: Clean Temporary Files
-      run: rm -rf build/ mi.c
+    - name: Clean Temp Files
+      run: rm -rf build/ mi.c *.so
 
-    - name: Build ARM32 (v7)
+    - name: Build ARM32 (Termux)
       run: |
-        docker run --rm --platform linux/arm/v7 \
-        -v $PWD:/app -w /app python:3.13-slim bash -c "
-        apt-get update && apt-get install -y gcc python3-dev &&
+        docker run --rm \
+        -v $PWD:/app -w /app ghcr.io/termux/termux-docker:arm bash -c "
+        pkg update -y &&
+        pkg upgrade -y &&
+        pkg install -y python clang make &&
         pip install --upgrade pip setuptools cython &&
-        python setup.py build_ext --inplace &&
-        chown -R $(id -u):$(id -g) .
+        python setup.py build_ext --inplace
         "
-        mv mi.*.so output/mi_arm32.so || mv mi.so output/mi_arm32.so
+        file=$(ls mi*.so | head -n 1)
+        mv $file output/mi_arm32.so
 
-    - name: Upload Artifact
+    - name: Upload Build Artifacts
       uses: actions/upload-artifact@v4
       with:
-        name: python3.13-arm-builds
+        name: android-cython-builds
         path: output/
